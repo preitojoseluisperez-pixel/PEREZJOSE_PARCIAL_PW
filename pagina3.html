@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Blog - Lionel Messi</title>
+<link rel="stylesheet" href="static/estilos.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <div class="brand">
+        <img src="static/logos/barcelona.png" alt="FC Barcelona" class="club-logo">
+        <a class="logo" href="index.html">Lionel Messi</a>
+        <img src="static/logos/intermiami.png" alt="Inter Miami" class="club-logo right">
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="pagina1.html">Perfil</a>
+        <a href="pagina2.html">Galería</a>
+        <a href="pagina3.html" class="active">Blog</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container blog">
+    <header class="blog-hero">
+      <h1>Blog Profesional: Pasos y Clubes</h1>
+      <p class="lead">Tres artículos que resumen momentos clave de la carrera de Messi.</p>
+    </header>
+
+    <section class="posts">
+      <article class="post slide-up">
+        <!-- Nota: ahora la imagen está en static/img/inicios-newells.png -->
+        <img src="inicios en newels.PNG" alt="Inicios" loading="lazy">
+        <div class="content">
+          <h2>Inicios en Newell's y primer salto</h2>
+          <p>Messi comenzó su formación en Newell's Old Boys en Rosario. Su talento precoz le llevó a probar fortuna en Europa con el FC Barcelona, donde se consolidó.</p>
+          <a class="leer-mas" href="inicios en newels.PNG" target="_blank" rel="noopener">Leer más</a>
+        </div>
+      </article>
+
+      <article class="post slide-up">
+        <img src="el legado.PNG" alt="Barcelona" loading="lazy">
+        <div class="content">
+          <h2>El legado en FC Barcelona</h2>
+          <p>En Barcelona alcanzó la cima: múltiples ligas, Champions y una era dorada a nivel individual y colectivo.</p>
+          <a class="leer-mas" href="el legado.PNG" target="_blank" rel="noopener">Leer más</a>
+        </div>
+      </article>
+
+      <article class="post slide-up">
+        <img src="la seleccion.PNG" alt="Argentina" loading="lazy">
+        <div class="content">
+          <h2>Selección Argentina y la gloria</h2>
+          <p>Con la selección logró la Copa América y el Mundial, consolidando su estatus como uno de los mejores de la historia.</p>
+          <a class="leer-mas" href="la seleccion.PNG" target="_blank" rel="noopener">Leer más</a>
+        </div>
+      </article>
+    </section>
+
+    <div class="back-top">
+      <button id="topBtn">↑ Volver arriba</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year-blog"></span> — Jose Perez</p>
+  </footer>
+
+<script src="static/script.js"></script>
+</body>
+</html>

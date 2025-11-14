@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Galería - Lionel Messi</title>
+<link rel="stylesheet" href="static/estilos.css">
+<style>
+  /* Pequeños estilos para el lightbox (overlay) */
+  .lb-overlay{
+    position:fixed;inset:0;background:rgba(3,10,22,0.8);
+    display:none;align-items:center;justify-content:center;
+    z-index:9999;padding:20px;
+  }
+  .lb-overlay.visible{display:flex}
+  .lb-content{max-width:1200px;max-height:90vh;overflow:hidden;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .lb-content img{width:100%;height:auto;display:block;object-fit:contain}
+  .lb-close{
+    position:absolute;top:18px;right:22px;color:#fff;background:rgba(0,0,0,.4);
+    border:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:18px;
+  }
+  .lb-caption{color:#fff;text-align:center;padding:10px 6px;font-weight:600}
+  /* Hacer que el cursor indique que se puede clickear */
+  .gallery-grid a { cursor:zoom-in; display:block; }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <div class="brand">
+        <img src="static/logos/barcelona.png" alt="FC Barcelona" class="club-logo">
+        <a class="logo" href="index.html">Lionel Messi</a>
+        <img src="static/logos/intermiami.png" alt="Inter Miami" class="club-logo right">
+      </div>
+      <div class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="pagina1.html">Perfil</a>
+        <a href="pagina2.html" class="active">Galería</a>
+        <a href="pagina3.html">Blog</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container gallery-page">
+    <h1>Galería — Momentos Icónicos</h1>
+    <p class="lead">Pasa el cursor sobre cada imagen para ver la animación y el título. Haz clic para verla en grande.</p>
+
+    <div class="gallery-grid">
+      <!-- 1: wrap the image in an anchor to open in lightbox/new tab -->
+      <figure class="g g-tilt">
+        <a href="REGATE DURANTE PARTIDO.PNG" data-caption="Dribbling — Instante de regate en partido.">
+          <img src="REGATE DURANTE PARTIDO.PNG" alt="Messi 1" loading="lazy">
+        </a>
+        <figcaption><strong>Dribbling</strong><span class="desc">Instante de regate en partido.</span></figcaption>
+      </figure>
+
+      <figure class="g g-zoom">
+        <a href="celebracion tras anotar.PNG" data-caption="Gol — Celebración tras anotar.">
+          <img src="celebracion tras anotar.PNG" alt="Messi 2" loading="lazy">
+        </a>
+        <figcaption><strong>Gol</strong><span class="desc">Celebración tras anotar.</span></figcaption>
+      </figure>
+
+      <figure class="g g-rotate">
+        <a href="con sus compañeros en el club.PNG" data-caption="Equipo — Con sus compañeros en el club.">
+          <img src="con sus compañeros en el club.PNG" alt="Messi 3" loading="lazy">
+        </a>
+        <figcaption><strong>Equipo</strong><span class="desc">Con sus compañeros en el club.</span></figcaption>
+      </figure>
+
+      <figure class="g g-pulse">
+        <a href="entrenamiento sesion tecnica.PNG" data-caption="Entrenamiento — Sesión técnica.">
+          <img src="entrenamiento sesion tecnica.PNG" alt="Messi 4" loading="lazy">
+        </a>
+        <figcaption><strong>Entrenamiento</strong><span class="desc">Sesión técnica.</span></figcaption>
+      </figure>
+
+      <figure class="g g-float">
+        <a href="con la seleccion argentina.PNG" data-caption="Selección — Con la selección argentina.">
+          <img src="con la seleccion argentina.PNG" alt="Messi 5" loading="lazy">
+        </a>
+        <figcaption><strong>Selección</strong><span class="desc">Con la selección argentina.</span></figcaption>
+      </figure>
+
+      <figure class="g g-slide">
+        <a href="control y precision.PNG" data-caption="Balón — Control y precisión.">
+          <img src="control y precision.PNG" alt="Messi 6" loading="lazy">
+        </a>
+        <figcaption><strong>Balón</strong><span class="desc">Control y precisión.</span></figcaption>
+      </figure>
+
+      <figure class="g g-wobble">
+        <a href="inicios en newels.PNG" data-caption="Infancia — Época formativa en Rosario.">
+          <img src="inicios en newels.PNG" alt="Messi 7" loading="lazy">
+        </a>
+        <figcaption><strong>Infancia</strong><span class="desc">Época formativa.</span></figcaption>
+      </figure>
+
+      <figure class="g g-grayscale">
+        <a href="portada messi.PNG" data-caption="Retrato — Retrato profesional.">
+          <img src="portada messi.PNG" alt="Messi 8" loading="lazy">
+        </a>
+        <figcaption><strong>Retrato</strong><span class="desc">Retrato profesional.</span></figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year-gallery"></span> — Jose Perez</p>
+  </footer>
+
+<!-- Lightbox overlay -->
+<div id="lb" class="lb-overlay" aria-hidden="true" role="dialog" aria-label="Imagen en grande">
+  <button class="lb-close" aria-label="Cerrar">&times;</button>
+  <div class="lb-content">
+    <img id="lb-img" src="" alt="Imagen ampliada">
+    <div class="lb-caption" id="lb-caption"></div>
+  </div>
+</div>
+
+<script src="static/script.js"></script>
+<script>
+  // Lightbox simple: abre el href del <a> en overlay
+  (function(){
+    const overlay = document.getElementById('lb');
+    const img = document.getElementById('lb-img');
+    const caption = document.getElementById('lb-caption');
+    const closeBtn = overlay.querySelector('.lb-close');
+
+    // abrir lightbox cuando se haga click en cualquier enlace dentro de gallery-grid
+    document.querySelectorAll('.gallery-grid a').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const url = a.getAttribute('href');
+        const text = a.getAttribute('data-caption') || a.querySelector('img').alt || '';
+        img.src = url;
+        img.alt = text;
+        caption.textContent = text;
+        overlay.classList.add('visible');
+        overlay.setAttribute('aria-hidden','false');
+      });
+    });
+
+    function closeLightbox(){
+      overlay.classList.remove('visible');
+      overlay.setAttribute('aria-hidden','true');
+      img.src = '';
+      caption.textContent = '';
+    }
+
+    // cerrar al hacer click en el botón o en el fondo (fuera del contenido)
+    closeBtn.addEventListener('click', closeLightbox);
+    overlay.addEventListener('click', function(e){
+      if(e.target === overlay) closeLightbox();
+    });
+
+    // cerrar con ESC
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && overlay.classList.contains('visible')) closeLightbox();
+    });
+  })();
+</script>
+</body>
+</html>
